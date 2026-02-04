@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  max-width:90%;
+  animation: fadeIn 2s ease;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+.sub{
+  font-size:1rem;
+  opacity:0.85;
+  margin-bottom:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.message{
+  font-size:1rem;
+  line-height:1.7;
+  margin-bottom:25px;
+  opacity:0;
+  animation: reveal 2s ease forwards;
+  animation-delay:1.5s;
+}
+
+.signature{
+  margin-top:15px;
+  font-style:italic;
+  opacity:0;
+  animation: reveal 2s ease forwards;
+  animation-delay:2.2s;
+}
+
+.tap{
+  margin-top:25px;
+  font-size:0.85rem;
+  opacity:0.6;
+  animation: pulse 2s infinite;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:rgba(255,105,180,0.8);
+  font-size:18px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.95);}
+  to{opacity:1;transform:scale(1);}
+}
+
+@keyframes reveal{
+  to{opacity:1;}
+}
+
+@keyframes pulse{
+  0%,100%{opacity:0.4;}
+  50%{opacity:0.8;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday, Naitik 🌼</h1>
+  <div class="sub">A calm wish, from a sincere place</div>
+
+  <div class="card">
+    <div class="message">
+      Aaj ke din bas itna kehna hai —  
+      agar kabhi meri baaton, expectations ya confusion ki wajah se  
+      tumhe stress ya hurt feel hua ho,  
+      uske liye mujhe genuinely afsos hai.  
+
+      <br><br>
+      Main us waqt khud clear nahi thi,  
+      aur uska impact tum par pada.  
+      Aaj main sirf ye wish karti hoon  
+      ki tum shant raho, healthy raho,  
+      aur apni life mein aage badhte raho —  
+      bina kisi guilt ya bojh ke.
+    </div>
+
+    <div class="signature">
+      — no expectations, no pressure  
+      <br>just an honest wish 🤍
+    </div>
+  </div>
+
+  <div class="tap">tap anywhere ✨</div>
+</div>
+
+<script>
+document.addEventListener("click",()=>{
+  for(let i=0;i<20;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(12+Math.random()*18)+"px";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+});
+</script>
+
+</body>
+</html>
